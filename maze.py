@@ -67,7 +67,21 @@ class Maze:
         for row in self.grid:
             row.extend(" " * (width - len(row)))
 
-    def drawMaze(self):
-        """Print the current maze to the terminal."""
-        for row in self.grid:
+    def drawMaze(self, pacman=None, ghost=None, pellets=None, score=0):
+        """Print the maze with optional actors, pellets, and score."""
+        rendered_grid = [row.copy() for row in self.grid]
+
+        for pellet in pellets or ():
+            if not pellet.collected:
+                rendered_grid[pellet.y][pellet.x] = "."
+
+        if pacman is not None:
+            x, y = pacman.getPosition()
+            rendered_grid[y][x] = "P"
+
+        if ghost is not None:
+            rendered_grid[ghost.y][ghost.x] = "G"
+
+        for row in rendered_grid:
             print("".join(row))
+        print(f"Score: {score}")

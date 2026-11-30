@@ -2,7 +2,7 @@ import random
 
 
 class Ghost:
-    """A simple ghost that can move around and chase Pac-Man."""
+    """A ghost that moves randomly through open maze tiles."""
 
     DIRECTIONS = ("up", "down", "left", "right")
 
@@ -28,14 +28,27 @@ class Ghost:
         elif self.direction == "right":
             self.x += 1
 
-    def chasePacman(self, pacman_x, pacman_y):
-        """Choose a direction that reduces the distance to Pac-Man."""
-        dx = pacman_x - self.x
-        dy = pacman_y - self.y
+    def moveRandomly(self, grid):
+        """Move randomly to an adjacent open tile, if one is available."""
+        offsets = {
+            "up": (0, -1),
+            "down": (0, 1),
+            "left": (-1, 0),
+            "right": (1, 0),
+        }
+        possible_moves = []
+        for direction, (dx, dy) in offsets.items():
+            next_x, next_y = self.x + dx, self.y + dy
+            if (
+                0 <= next_y < len(grid)
+                and 0 <= next_x < len(grid[next_y])
+                and grid[next_y][next_x] != "#"
+            ):
+                possible_moves.append(direction)
 
-        if abs(dx) >= abs(dy) and dx != 0:
-            self.changeDirection("right" if dx > 0 else "left")
-        elif dy != 0:
-            self.changeDirection("down" if dy > 0 else "up")
+        if not possible_moves:
+            return False
 
+        self.changeDirection(random.choice(possible_moves))
         self.move()
+        return True

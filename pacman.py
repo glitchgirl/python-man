@@ -9,8 +9,8 @@ class Pacman:
         """Move by dx and dy (or move in a named direction)."""
         if isinstance(dx, str):
             directions = {
-                "up": (0, 1),
-                "down": (0, -1),
+                "up": (0, -1),
+                "down": (0, 1),
                 "left": (-1, 0),
                 "right": (1, 0),
             }
@@ -25,7 +25,11 @@ class Pacman:
         """Return the current (x, y) position."""
         return self._position
 
-    def collectPellet(self):
-        """Collect one pellet and return the new total."""
-        self._pellets += 1
+    def collectPellet(self, points=1):
+        """Add points from a collected pellet and return the new score."""
+        self._pellets += points
+        return self._pellets
+
+    def getScore(self):
+        """Return the current score."""
         return self._pellets
